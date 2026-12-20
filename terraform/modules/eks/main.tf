@@ -233,5 +233,5 @@ output "cluster_security_group_id" {
 
 output "kms_key_arn" {
   description = "KMS key ARN used for EKS secrets"
-  value       = aws_kms_key.cluster.arn
+  value       = var.kms_key_arn != null ? var.kms_key_arn : aws_kms_key.cluster.arn
 }
