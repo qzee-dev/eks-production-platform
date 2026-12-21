@@ -1,0 +1,36 @@
+# GitHub branch protection
+BRANCH := main
+RULESET_TARGET := main
+
+# Pull request requirements
+REQUIRE_PULL_REQUEST := true
+ALLOW_DIRECT_PUSHES := false
+REQUIRED_APPROVALS := 1
+# Recommended for production infrastructure:
+PRODUCTION_REQUIRED_APPROVALS := 2
+DISMISS_STALE_APPROVALS := true
+REQUIRE_APPROVAL_OF_LATEST_PUSH := true
+REQUIRE_RESOLVED_CONVERSATIONS := true
+
+# Required checks
+REQUIRE_STATUS_CHECKS := true
+REQUIRED_CHECKS := Validate and security scan
+REQUIRE_BRANCH_UP_TO_DATE := true
+
+# Branch safeguards
+BLOCK_FORCE_PUSHES := true
+BLOCK_BRANCH_DELETION := true
+ALLOW_RULESET_BYPASS := false
+# Allow exceptions only through a documented emergency process.
+
+# Recommended additional protections
+REQUIRE_CODEOWNERS_REVIEW := recommended
+CODEOWNERS_SCOPE := Terraform and workflow files
+REQUIRE_SIGNED_COMMITS := recommended-if-supported
+
+# GitHub production Environment
+PRODUCTION_ENVIRONMENT := production
+PRODUCTION_REQUIRED_REVIEWERS := required
+PRODUCTION_ALLOWED_DEPLOYMENT_BRANCHES := main
+# Environment approval gates infrastructure applies;
+# branch protection gates code merges.

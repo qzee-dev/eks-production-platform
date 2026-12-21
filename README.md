@@ -179,3 +179,20 @@ time; do not apply the 1.37 target directly to an older cluster.
   platform modules.
 - `scripts`: validation, plan/apply, and operational wrappers. There is no
   state-bucket bootstrap or state-copy backup script.
+
+## CI/CD
+
+The [`Platform CI/CD` workflow](./.github/workflows/cicd.yml) provides:
+
+- pull-request format, Terraform validation, and Checkov security gates;
+- OIDC-based AWS authentication with no long-lived credentials;
+- immutable foundation and complete-environment plans uploaded as artifacts;
+- GitHub Environment approval for applies, especially production;
+- serialized apply operations to prevent state races; and
+- scheduled drift plans for dev, staging, and production.
+
+Configure repository or environment variables `AWS_ROLE_TO_ASSUME`,
+`AWS_REGION`, `TF_STATE_BUCKET`, and optionally `TF_STATE_REGION`. Production
+must use a protected GitHub Environment with required reviewers. GitHub-hosted
+runners also need network access to private EKS endpoints, or a
+self-hosted/private runner must be used for add-on phases.
